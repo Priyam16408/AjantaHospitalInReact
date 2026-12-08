@@ -35,7 +35,14 @@ const TransferReffralConsultation = (props) => {
     requestAnimationFrame(() => referDoctorRef.current?.show());
   };
   const showAllDoctorSuggestions = () => {
-    setFilteredDoctors(GetBindAllDoctorConfirmationData || []);
+    const deptId = prisciptionForm?.department?.value?.toString();
+    const filtered = deptId
+      ? (GetBindAllDoctorConfirmationData || []).filter(
+          (doc) => doc?.DocDepartmentID?.toString() === deptId,
+        )
+      : GetBindAllDoctorConfirmationData || [];
+
+    setFilteredDoctors(filtered);
     requestAnimationFrame(() => referDoctorRef.current?.show());
   };
   // const [apiData, setApiData] = useState([]);
